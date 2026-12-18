@@ -1,0 +1,44 @@
+:root {
+  /* Palette de base */
+  --color-ink: #0d0d10;
+  --color-ink-soft: #1a1a22;
+  --color-paper: #f4f1ea;
+  --color-white: #ffffff;
+  --color-muted: #5b5a63;
+
+  /* Accent par défaut (inspiration P5) */
+  --color-accent: #e60023;
+  --color-accent-ink: #ffffff;
+
+  /* Typographie */
+  --font-display: "Anton", Impact, sans-serif;
+  --font-body: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Géométrie & ombres dures */
+  --border-thick: 3px solid var(--color-ink);
+  --shadow-hard: 7px 7px 0 var(--color-ink);
+  --shadow-accent: 7px 7px 0 var(--color-accent);
+  --clip-card: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+  --clip-ribbon: polygon(0 8%, 100% 0, 96% 92%, 3% 100%);
+
+  /* Animations nerveuses */
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-med: 240ms;
+
+  /* Layout */
+  --sidebar-width: 340px;
+  --hud-height: 44px;
+}
+
+/* Variantes d'accent prêtes à l'emploi */
+[data-theme="p3"] {
+  --color-accent: #0066ff;
+  --color-accent-ink: #ffffff;
+}
+
+[data-theme="p4"] {
+  --color-accent: #f2b705;
+  --color-accent-ink: #0d0d10;
+}

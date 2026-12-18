@@ -1,0 +1,589 @@
+/* Maintient l'app au-dessus du décor de fond */
+.app-shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* ================================
+   1. DÉCOR SVG, BANDES & PARALLAXE
+   ================================ */
+.bg-decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.decor-ribbons {
+  position: absolute;
+  top: -15%;
+  right: -8%;
+  width: 56vw;
+  height: 130%;
+  translate: calc(var(--px, 0) * -10px) calc(var(--py, 0) * -6px);
+  background:
+    linear-gradient(
+      -22deg,
+      transparent 0 38%,
+      rgba(13, 13, 16, 0.05) 38% 48%,
+      transparent 48% 52%,
+      color-mix(in srgb, var(--color-accent) 12%, transparent) 52% 58%,
+      transparent 58% 61%,
+      rgba(13, 13, 16, 0.03) 61% 65%,
+      transparent 65% 100%
+    );
+}
+
+.decor-star {
+  position: absolute;
+  transform-origin: center;
+}
+
+.decor-star--main {
+  right: -65px;
+  bottom: 24px;
+  width: clamp(220px, 26vw, 360px);
+  color: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  translate: calc(var(--px, 0) * -18px) calc(var(--py, 0) * -18px);
+  animation: starFloat 28s linear infinite;
+}
+
+.decor-star--outline {
+  right: 70px;
+  bottom: 120px;
+  width: clamp(110px, 12vw, 170px);
+  color: rgba(13, 13, 16, 0.11);
+  translate: calc(var(--px, 0) * 14px) calc(var(--py, 0) * 14px);
+  animation: starFloatReverse 20s linear infinite;
+}
+
+@keyframes starFloat {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes starFloatReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+/* ================================
+   2. MENU PAUSE PERSONA 5 (SIDEBAR)
+   ================================ */
+.sidebar {
+  padding-right: 4rem;
+  clip-path: polygon(0 0, 100% 0, 91% 24%, 97% 46%, 86% 74%, 93% 100%, 0 100%);
+  background-image:
+    repeating-linear-gradient(
+      -28deg,
+      rgba(255, 255, 255, 0.03) 0 14px,
+      transparent 14px 28px
+    ),
+    radial-gradient(color-mix(in srgb, var(--color-accent) 20%, transparent) 1.6px, transparent 1.6px);
+  background-size: 100% 100%, 16px 16px;
+}
+
+.sidebar::after {
+  width: 18px;
+  background: var(--color-accent);
+  clip-path: polygon(35% 0, 100% 0, 65% 24%, 100% 46%, 35% 74%, 85% 100%, 0 100%);
+  transform: none;
+}
+
+.brand-name {
+  text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.8);
+}
+
+.brand-name span {
+  display: inline-block;
+  transform: skewX(-8deg) rotate(-1deg);
+}
+
+/* Boutons menu façon découpe papier Persona 5 */
+.nav-list {
+  gap: 0.75rem;
+}
+
+.nav-btn {
+  overflow: visible;
+  padding: 0.52rem 0.9rem 0.52rem 0.75rem;
+}
+
+.nav-list li:nth-child(1) .nav-btn { transform: rotate(-2.5deg) translateX(0); }
+.nav-list li:nth-child(2) .nav-btn { transform: rotate(1.4deg) translateX(6px); }
+.nav-list li:nth-child(3) .nav-btn { transform: rotate(-1.8deg) translateX(-2px); }
+.nav-list li:nth-child(4) .nav-btn { transform: rotate(1.8deg) translateX(8px); }
+.nav-list li:nth-child(5) .nav-btn { transform: rotate(-2.2deg) translateX(2px); }
+
+/* Ruban principal (accent) aux angles brisés */
+.nav-btn::before {
+  clip-path: polygon(0 18%, 94% 0, 100% 82%, 4% 100%);
+}
+
+/* Second ruban blanc décalé derrière */
+.nav-btn::after,
+.nav-btn.is-active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  background: var(--color-white);
+  clip-path: polygon(2% 0, 100% 12%, 95% 100%, 0 88%);
+  transform: translate(7px, 6px) scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-med) var(--ease-snap);
+  z-index: -2;
+}
+
+.nav-btn:hover::after,
+.nav-btn.is-active::after {
+  transform: translate(7px, 6px) scaleX(1);
+}
+
+.nav-btn:hover,
+.nav-btn.is-active {
+  transform: translateX(14px) rotate(-2.5deg) scale(1.06) !important;
+}
+
+/* Étiquette chiffrée + première lettre découpée façon Ransom Note */
+.nav-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.14rem 0.36rem;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--color-white);
+  opacity: 1;
+  transform: rotate(-8deg);
+  transition: transform var(--dur-fast) var(--ease-snap), background var(--dur-fast), color var(--dur-fast);
+}
+
+.nav-btn:hover .nav-index,
+.nav-btn.is-active .nav-index {
+  background: var(--color-ink);
+  color: var(--color-white);
+  transform: rotate(6deg) scale(1.12);
+}
+
+.nav-label {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.85rem;
+  letter-spacing: 0.05em;
+}
+
+.rn-cut {
+  display: inline-block;
+  margin-right: 0.12em;
+  padding: 0.05em 0.22em;
+  background: var(--color-white);
+  color: var(--color-ink);
+  border: 2px solid var(--color-ink);
+  transform: rotate(-7deg) translateY(-1px);
+  transition: transform var(--dur-fast) var(--ease-snap), background var(--dur-fast), color var(--dur-fast);
+}
+
+.nav-btn:hover .rn-cut,
+.nav-btn.is-active .rn-cut {
+  background: var(--color-ink);
+  color: var(--color-white);
+  border-color: var(--color-white);
+  transform: rotate(6deg) scale(1.12);
+}
+
+.nav-btn.is-active .nav-label {
+  text-shadow: 2px 2px 0 var(--color-ink);
+}
+
+/* ================================
+   3. WIDGET CALENDRIER PERSONA
+   ================================ */
+.stage {
+  position: relative;
+}
+
+.persona-calendar {
+  position: absolute;
+  top: 2.2rem;
+  right: clamp(1.5rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+  user-select: none;
+  transform: rotate(-4deg);
+  z-index: 5;
+}
+
+.cal-top {
+  display: flex;
+  align-items: stretch;
+  border: 3px solid var(--color-ink);
+  box-shadow: 5px 5px 0 var(--color-accent);
+  background: var(--color-white);
+}
+
+.cal-date {
+  padding: 0.2rem 0.65rem;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: var(--color-ink);
+}
+
+.cal-day {
+  display: flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  background: var(--color-ink);
+  color: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.cal-phase {
+  margin-top: -3px;
+  margin-right: 6px;
+  padding: 0.16rem 0.65rem;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  transform: skewX(-14deg);
+  box-shadow: 3px 3px 0 var(--color-ink);
+}
+
+/* ================================
+   4. EN-TÊTES, CARTES & HUD
+   ================================ */
+.section-header {
+  position: relative;
+  padding-right: 170px;
+}
+
+.section-kicker {
+  border: 2px solid var(--color-ink);
+  box-shadow: 4px 4px 0 var(--color-accent);
+}
+
+.section-title {
+  position: relative;
+  display: inline-block;
+  text-shadow: 3px 3px 0 color-mix(in srgb, var(--color-accent) 28%, transparent);
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  margin-top: 0.45rem;
+  width: 112px;
+  height: 8px;
+  background: var(--color-accent);
+  clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%);
+  transform: skewX(-18deg);
+}
+
+.stat-box {
+  position: relative;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+  transition: transform var(--dur-fast) var(--ease-snap);
+}
+
+.stat-box:hover {
+  transform: translate(-2px, -3px);
+}
+
+.project-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  top: -10%;
+  left: -130%;
+  width: 55%;
+  height: 120%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-accent) 22%, transparent),
+    transparent
+  );
+  transform: skewX(-24deg);
+  pointer-events: none;
+  z-index: 3;
+  transition: left 360ms var(--ease-snap);
+}
+
+.project-card:hover::before {
+  left: 145%;
+}
+
+.hud-toggle {
+  transform: skewX(-8deg);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition: border-color var(--dur-fast), background var(--dur-fast), transform var(--dur-fast) var(--ease-snap);
+}
+
+.hud-toggle:hover {
+  transform: skewX(-8deg) translateY(-1px);
+}
+
+.is-staggered {
+  animation: cardSnap 280ms var(--ease-snap) both;
+  animation-delay: calc(var(--stagger-index, 0) * 45ms);
+}
+
+@keyframes cardSnap {
+  from {
+    opacity: 0;
+    transform: translateY(16px) skewX(-3deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) skewX(0);
+  }
+}
+
+/* ================================
+   5. TRANSITION ÉCRAN CASSÉ + DASH
+   ================================ */
+.shatter-transition {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 55;
+  visibility: hidden;
+}
+
+.shatter-transition.is-playing {
+  visibility: visible;
+}
+
+.shatter-flash {
+  position: absolute;
+  inset: 0;
+  background: var(--color-white);
+  opacity: 0;
+}
+
+.shatter-transition.is-playing .shatter-flash {
+  animation: impactFlash 150ms ease-out forwards;
+}
+
+@keyframes impactFlash {
+  0% { opacity: 0.85; }
+  45% { opacity: 0.25; }
+  100% { opacity: 0; }
+}
+
+.shatter-cracks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--color-white);
+  opacity: 0;
+  z-index: 3;
+}
+
+.shatter-transition.is-playing .shatter-cracks {
+  animation: crackBurst 300ms ease-out forwards;
+}
+
+@keyframes crackBurst {
+  0% {
+    opacity: 1;
+    transform: scale(0.96);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.01);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.14);
+  }
+}
+
+/* 9 éclats polygonaux jointifs */
+.shatter-shard {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  will-change: transform, opacity;
+  background: var(--color-ink);
+}
+
+.shatter-shard--1 {
+  clip-path: polygon(46% 48%, 0% 0%, 38% 0%);
+  background: var(--color-ink);
+  --tx: -34vw; --ty: -44vh; --rot: -26deg; --delay: 45ms;
+}
+
+.shatter-shard--2 {
+  clip-path: polygon(46% 48%, 38% 0%, 74% 0%);
+  background: var(--color-accent);
+  --tx: 10vw; --ty: -56vh; --rot: 22deg; --delay: 55ms;
+}
+
+.shatter-shard--3 {
+  clip-path: polygon(46% 48%, 74% 0%, 100% 0%, 100% 42%);
+  background: var(--color-ink);
+  --tx: 54vw; --ty: -38vh; --rot: 32deg; --delay: 40ms;
+}
+
+.shatter-shard--4 {
+  clip-path: polygon(46% 48%, 100% 42%, 100% 78%);
+  background: var(--color-paper);
+  --tx: 62vw; --ty: 10vh; --rot: -18deg; --delay: 65ms;
+}
+
+.shatter-shard--5 {
+  clip-path: polygon(46% 48%, 100% 78%, 100% 100%, 58% 100%);
+  background: var(--color-accent);
+  --tx: 46vw; --ty: 50vh; --rot: 28deg; --delay: 50ms;
+}
+
+.shatter-shard--6 {
+  clip-path: polygon(46% 48%, 58% 100%, 22% 100%);
+  background: var(--color-ink);
+  --tx: -8vw; --ty: 58vh; --rot: -24deg; --delay: 60ms;
+}
+
+.shatter-shard--7 {
+  clip-path: polygon(46% 48%, 22% 100%, 0% 100%, 0% 62%);
+  background: var(--color-ink);
+  --tx: -52vw; --ty: 44vh; --rot: -32deg; --delay: 45ms;
+}
+
+.shatter-shard--8 {
+  clip-path: polygon(46% 48%, 0% 62%, 0% 26%);
+  background: var(--color-accent);
+  --tx: -60vw; --ty: -8vh; --rot: 20deg; --delay: 55ms;
+}
+
+.shatter-shard--9 {
+  clip-path: polygon(46% 48%, 0% 26%, 0% 0%);
+  background: var(--color-paper);
+  --tx: -48vw; --ty: -36vh; --rot: -22deg; --delay: 70ms;
+}
+
+.shatter-transition.is-playing .shatter-shard {
+  animation: shardFly 420ms var(--delay, 50ms) cubic-bezier(0.55, 0.05, 0.2, 1) forwards;
+}
+
+@keyframes shardFly {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(calc(var(--tx) * 0.06), calc(var(--ty) * 0.06), 0) rotate(calc(var(--rot) * 0.1)) scale(0.99);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx), var(--ty), 0) rotate(var(--rot)) scale(0.84);
+  }
+}
+
+/* Silhouette Phantom Thief qui sprinte à travers la fracture */
+.shatter-runner {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: clamp(240px, 34vw, 440px);
+  z-index: 4;
+  transform: translate3d(-120%, -50%, 0) skewX(-12deg);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.runner-svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(8px 6px 0 var(--color-accent));
+}
+
+.shatter-transition.is-playing .shatter-runner {
+  animation: phantomDash 430ms 35ms cubic-bezier(0.2, 0.85, 0.3, 1) forwards;
+}
+
+@keyframes phantomDash {
+  0% {
+    opacity: 0;
+    transform: translate3d(-45vw, -38%, 0) skewX(-10deg) scale(0.92);
+  }
+  18% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(118vw, -66%, 0) skewX(-18deg) scale(1.06);
+  }
+}
+
+/* ================================
+   RESPONSIVE & ACCESSIBILITÉ
+   ================================ */
+@media (max-width: 900px) {
+  .sidebar {
+    clip-path: none;
+    padding-right: 1.5rem;
+  }
+
+  .persona-calendar {
+    position: static;
+    align-items: flex-start;
+    margin-bottom: 1.4rem;
+    transform: rotate(-2deg);
+  }
+
+  .section-header {
+    padding-right: 0;
+  }
+
+  .decor-star--main,
+  .decor-star--outline {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .decor-star,
+  .is-staggered,
+  .shatter-transition.is-playing * {
+    animation: none !important;
+  }
+
+  .decor-star,
+  .decor-ribbons {
+    translate: 0 0 !important;
+  }
+
+  .shatter-transition {
+    display: none;
+  }
+}

@@ -1,0 +1,119 @@
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  /* Trame halftone discrète en CSS pur */
+  background-image:
+    radial-gradient(rgba(13, 13, 16, 0.09) 1.5px, transparent 1.5px),
+    linear-gradient(125deg, transparent 78%, rgba(13, 13, 16, 0.04) 78%);
+  background-size: 16px 16px, 100% 100%;
+  overflow-x: hidden;
+}
+
+.app-shell {
+  min-height: calc(100vh - var(--hud-height));
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+}
+
+/* Colonne gauche découpée en diagonale */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: calc(100vh - var(--hud-height));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.25rem 3.5rem 2rem 2rem;
+  background-color: var(--color-ink);
+  color: var(--color-white);
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+  z-index: 10;
+}
+
+/* Filet d'accent sur la tranche */
+.sidebar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 14px;
+  height: 100%;
+  background: var(--color-accent);
+  transform: skewX(-5deg);
+  transform-origin: top right;
+  pointer-events: none;
+}
+
+.stage {
+  padding: 3rem clamp(1.5rem, 5vw, 4.5rem) 4rem;
+  max-width: 1100px;
+  width: 100%;
+}
+
+.view-panel {
+  display: none;
+}
+
+.view-panel.is-active {
+  display: block;
+  animation: panelSnap var(--dur-med) var(--ease-snap) both;
+}
+
+@keyframes panelSnap {
+  from {
+    opacity: 0;
+    transform: translateX(24px) skewX(-2deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) skewX(0);
+  }
+}
+
+/* Barre HUD fixe en bas */
+.hud-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--hud-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-top: 3px solid var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  z-index: 20;
+}
+
+/* Responsive mobile / tablette */
+@media (max-width: 900px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    padding: 1.5rem;
+    clip-path: none;
+    border-bottom: 5px solid var(--color-accent);
+    gap: 1.5rem;
+  }
+
+  .sidebar::after {
+    display: none;
+  }
+
+  .stage {
+    padding-bottom: 5.5rem;
+  }
+
+  .hud-hints {
+    display: none;
+  }
+}

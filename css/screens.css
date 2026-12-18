@@ -1,0 +1,803 @@
+/* Ajustement taille du menu pour des libellés complets comme COMPÉTENCES */
+.nav-label {
+  font-size: 1.62rem;
+  white-space: nowrap;
+}
+
+/* =================================================
+   01. PROFIL — ÉCRAN STATUS
+   ================================================= */
+.status-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.6rem;
+  align-items: stretch;
+}
+
+.hero-card {
+  position: relative;
+  padding: 2.5rem 2rem 1.85rem;
+  background: var(--color-ink);
+  color: var(--color-white);
+  border: 4px solid var(--color-ink);
+  border-left: 10px solid var(--color-accent);
+  box-shadow: 9px 9px 0 var(--color-accent);
+  clip-path: polygon(0 0, 100% 2%, 98% 100%, 0 98%);
+}
+
+.hero-nameplate {
+  position: absolute;
+  top: -16px;
+  left: 1.1rem;
+  padding: 0.24rem 0.9rem;
+  background: var(--color-white);
+  color: var(--color-ink);
+  border: 3px solid var(--color-ink);
+  box-shadow: 4px 4px 0 var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transform: skewX(-12deg) rotate(-1.6deg);
+}
+
+.hero-lead {
+  color: #f4f1ea;
+}
+
+.hero-lead strong {
+  color: var(--color-white);
+  background: color-mix(in srgb, var(--color-accent) 42%, transparent);
+  padding: 0 0.22em;
+}
+
+.hero-card .action-btn--ghost {
+  background: var(--color-white);
+  color: var(--color-ink);
+  box-shadow: 5px 5px 0 var(--color-accent);
+}
+
+.stats-radar-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem 1.25rem;
+  background:
+    radial-gradient(circle at 50% 54%, color-mix(in srgb, var(--color-accent) 28%, transparent) 0%, transparent 62%),
+    repeating-linear-gradient(-30deg, rgba(255, 255, 255, 0.03) 0 10px, transparent 10px 20px),
+    var(--color-ink);
+  color: var(--color-white);
+  border: 4px solid var(--color-ink);
+  box-shadow: 8px 8px 0 var(--color-ink);
+  clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+}
+
+.radar-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.radar-kicker {
+  padding: 0.16rem 0.6rem;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transform: skewX(-12deg);
+}
+
+.radar-rank {
+  padding: 0.12rem 0.55rem;
+  background: var(--color-white);
+  color: var(--color-ink);
+  border: 2px solid var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transform: skewX(-10deg);
+}
+
+.radar-svg {
+  width: 100%;
+  max-width: 315px;
+  height: auto;
+  margin-top: 0.25rem;
+}
+
+.radar-grid--outer {
+  fill: rgba(255, 255, 255, 0.05);
+  stroke: #ffffff;
+  stroke-width: 2.2;
+}
+
+.radar-grid--inner {
+  fill: none;
+  stroke-dasharray: 4 4;
+  stroke: rgba(255, 255, 255, 0.28);
+}
+
+.radar-axis {
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1.5;
+}
+
+.radar-shape {
+  fill: color-mix(in srgb, var(--color-accent) 45%, transparent);
+  stroke: var(--color-accent);
+  stroke-width: 3.2;
+  transform-origin: 170px 132px;
+  animation: radarPop 420ms var(--ease-snap) both;
+}
+
+.radar-dot {
+  fill: var(--color-white);
+  stroke: var(--color-ink);
+  stroke-width: 2.5;
+}
+
+.radar-label {
+  fill: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+@keyframes radarPop {
+  from {
+    opacity: 0;
+    transform: scale(0.35) rotate(-14deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* =================================================
+   02. PROJETS — CARTES & FICHE TECHNIQUE
+   ================================================= */
+.project-card {
+  clip-path: polygon(0 0, 100% 2%, 99% calc(100% - 22px), calc(100% - 22px) 100%, 0 98%);
+  cursor: pointer;
+}
+
+.request-stamp {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.7rem;
+  padding: 0.16rem 0.55rem;
+  border: 2px solid var(--color-white);
+  color: var(--color-white);
+  background: rgba(13, 13, 16, 0.9);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  transform: skewX(-10deg);
+}
+
+/* Modale projet contrastée façon Persona */
+.project-modal {
+  border: 5px solid var(--color-ink);
+  box-shadow: 15px 15px 0 var(--color-ink);
+}
+
+.modal-header--calling {
+  position: relative;
+  padding: 1.65rem 1.85rem;
+  background:
+    radial-gradient(rgba(13, 13, 16, 0.16) 1.5px, transparent 1.5px),
+    repeating-linear-gradient(
+      -32deg,
+      rgba(255, 255, 255, 0.06) 0 12px,
+      transparent 12px 24px
+    ),
+    var(--color-accent);
+  background-size: 14px 14px, 100% 100%, 100% 100%;
+  color: var(--color-accent-ink);
+  border-bottom: 6px solid var(--color-ink);
+}
+
+.calling-top-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.calling-emblem {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  filter: drop-shadow(3px 3px 0 var(--color-ink));
+}
+
+.modal-header--calling .modal-kicker {
+  padding: 0.2rem 0.65rem;
+  background: var(--color-ink);
+  color: var(--color-white);
+  transform: skewX(-10deg);
+}
+
+.modal-header--calling .modal-title {
+  margin-top: 0.65rem;
+  display: inline-block;
+  padding: 0.22rem 0.7rem;
+  background: var(--color-ink);
+  color: var(--color-white);
+  border: 2px solid var(--color-white);
+  transform: skewX(-6deg) rotate(-1deg);
+}
+
+.modal-header--calling .modal-role {
+  margin-top: 0.7rem;
+  display: block;
+  width: fit-content;
+  padding: 0.16rem 0.6rem;
+  background: var(--color-white);
+  color: var(--color-ink);
+  border: 2px solid var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  transform: skewX(-8deg);
+}
+
+.modal-header--calling .modal-close {
+  background: var(--color-ink);
+  color: var(--color-white);
+  border: 2px solid var(--color-white);
+}
+
+/* =================================================
+   03. COMPÉTENCES — LAYOUT DEUX COLONNES
+   ================================================= */
+.equip-layout {
+  display: grid;
+  grid-template-columns: minmax(275px, 0.95fr) 1.35fr;
+  gap: 1.6rem;
+  align-items: start;
+}
+
+.equip-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1rem;
+  background: var(--color-ink);
+  border: 4px solid var(--color-ink);
+  box-shadow: 8px 8px 0 var(--color-accent);
+  clip-path: polygon(0 1%, 100% 0, 98% 99%, 1% 100%);
+}
+
+.equip-slot {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  padding: 0.95rem 1.2rem 0.95rem 1.45rem;
+  background: #17171f;
+  color: var(--color-white);
+  border: 3px solid rgba(255, 255, 255, 0.16);
+  clip-path: polygon(0 6%, 98% 0, 100% 94%, 2% 100%);
+  transition: transform var(--dur-fast) var(--ease-snap), background var(--dur-fast), border-color var(--dur-fast);
+}
+
+.equip-slot:hover,
+.equip-slot.is-selected {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  border-color: var(--color-white);
+  transform: translateX(12px) rotate(-1.5deg) scale(1.02);
+  box-shadow: 6px 6px 0 var(--color-white);
+}
+
+.equip-slot.is-selected::before {
+  content: "▶";
+  position: absolute;
+  left: 0.45rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.85rem;
+  color: var(--color-ink);
+}
+
+.equip-slot-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.equip-slot-type {
+  padding: 0.12rem 0.48rem;
+  background: rgba(255, 255, 255, 0.16);
+  font-weight: 700;
+  transform: skewX(-10deg);
+}
+
+.equip-slot.is-selected .equip-slot-type {
+  background: var(--color-ink);
+  color: var(--color-white);
+}
+
+.equip-slot-name {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+}
+
+.equip-slot-count {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  opacity: 0.82;
+}
+
+/* Panneau de détail à droite */
+.equip-inspector {
+  background: var(--color-white);
+  border: 4px solid var(--color-ink);
+  box-shadow: 9px 9px 0 var(--color-ink);
+  clip-path: polygon(0 0, 100% 1%, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+  overflow: hidden;
+  animation: panelSnap var(--dur-fast) var(--ease-snap) both;
+}
+
+.equip-inspector-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 1.45rem;
+  background:
+    repeating-linear-gradient(-30deg, rgba(255, 255, 255, 0.04) 0 10px, transparent 10px 20px),
+    var(--color-ink);
+  color: var(--color-white);
+  border-bottom: 6px solid var(--color-accent);
+}
+
+.equip-inspector-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.equip-inspector-title {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1.05;
+}
+
+.equip-badge-big {
+  padding: 0.28rem 0.7rem;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  transform: skewX(-12deg) rotate(-2deg);
+  border: 2px solid var(--color-white);
+}
+
+.equip-specs {
+  padding: 1.35rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.equip-spec-row {
+  padding: 0.9rem 1.05rem;
+  background: var(--color-paper);
+  border: 3px solid var(--color-ink);
+  border-left: 8px solid var(--color-accent);
+  box-shadow: 4px 4px 0 rgba(13, 13, 16, 0.16);
+}
+
+.equip-spec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.equip-spec-row strong {
+  font-family: var(--font-mono);
+  font-size: 0.96rem;
+}
+
+.equip-spec-scope {
+  padding: 0.12rem 0.48rem;
+  background: var(--color-ink);
+  color: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transform: skewX(-10deg);
+}
+
+.equip-spec-row span.equip-spec-detail {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  color: #302f38;
+}
+
+/* =================================================
+   04. PARCOURS — CARTES CHRONOLOGIQUES ENCADRÉES
+   ================================================= */
+.confidant-entry {
+  display: grid;
+  grid-template-columns: 126px 1fr;
+  gap: 1.35rem;
+  align-items: stretch;
+}
+
+.arcana-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 170px;
+  padding: 0.9rem 0.65rem;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0 8px, transparent 8px 16px),
+    var(--color-ink);
+  color: var(--color-white);
+  border: 4px solid var(--color-ink);
+  outline: 2px solid var(--color-paper);
+  outline-offset: -8px;
+  box-shadow: 6px 6px 0 var(--color-accent);
+  text-align: center;
+  transform: rotate(-2.2deg);
+  transition: transform var(--dur-fast) var(--ease-snap);
+}
+
+.confidant-entry:nth-child(even) .arcana-card {
+  transform: rotate(1.8deg);
+}
+
+.confidant-entry:hover .arcana-card {
+  transform: rotate(0deg) scale(1.03);
+}
+
+.arcana-numeral {
+  font-family: var(--font-display);
+  font-size: 2.55rem;
+  line-height: 1;
+  color: var(--color-white);
+  text-shadow: 3px 3px 0 var(--color-accent);
+}
+
+.arcana-name {
+  padding: 0.12rem 0.45rem;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: skewX(-10deg);
+}
+
+.arcana-period {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: #d6d3de;
+}
+
+.confidant-body {
+  background: var(--color-white);
+  border: 4px solid var(--color-ink);
+  border-left: 8px solid var(--color-accent);
+  box-shadow: 7px 7px 0 var(--color-ink);
+  clip-path: polygon(0 0, 100% 1%, 99% 100%, 0 99%);
+  padding: 1.25rem 1.5rem;
+}
+
+.confidant-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 3px solid var(--color-ink);
+}
+
+.confidant-rank-pill {
+  padding: 0.16rem 0.6rem;
+  background: var(--color-ink);
+  color: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transform: skewX(-12deg);
+}
+
+/* =================================================
+   05. CONTACT — MESSAGERIE DIRECTE
+   ================================================= */
+.phone-shell {
+  max-width: 760px;
+  background: var(--color-accent);
+  border: 5px solid var(--color-ink);
+  box-shadow: 11px 11px 0 var(--color-ink);
+  overflow: hidden;
+}
+
+.phone-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 1.25rem;
+  background: var(--color-ink);
+  color: var(--color-white);
+  border-bottom: 5px solid var(--color-white);
+}
+
+.im-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+.im-logo-badge {
+  padding: 0.16rem 0.55rem;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  border: 2px solid var(--color-white);
+  transform: rotate(-6deg) skewX(-8deg);
+}
+
+.phone-meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--color-paper);
+  letter-spacing: 0.08em;
+}
+
+.im-feed {
+  padding: 1.6rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  max-height: 410px;
+  overflow-y: auto;
+  background:
+    radial-gradient(rgba(13, 13, 16, 0.18) 1.6px, transparent 1.6px),
+    linear-gradient(-18deg, transparent 0 56%, rgba(13, 13, 16, 0.22) 56% 74%, transparent 74% 100%),
+    var(--color-accent);
+  background-size: 14px 14px, 100% 100%, 100% 100%;
+}
+
+.im-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  max-width: 88%;
+  animation: cardSnap 220ms var(--ease-snap) both;
+}
+
+.im-msg--user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.im-avatar {
+  flex-shrink: 0;
+  width: 52px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: var(--color-ink);
+  color: var(--color-white);
+  border: 3px solid var(--color-white);
+  box-shadow: 4px 4px 0 var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  transform: skewX(-14deg) rotate(-4deg);
+}
+
+.im-msg--user .im-avatar {
+  background: var(--color-white);
+  color: var(--color-ink);
+  border-color: var(--color-ink);
+  transform: skewX(12deg) rotate(4deg);
+}
+
+.im-bubble {
+  position: relative;
+  padding: 0.9rem 1.2rem;
+  background: var(--color-ink);
+  color: var(--color-white);
+  border: 3px solid var(--color-white);
+  box-shadow: 6px 6px 0 rgba(13, 13, 16, 0.72);
+  transform: rotate(-0.8deg);
+  font-size: 0.96rem;
+}
+
+.im-bubble::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: -13px;
+  width: 14px;
+  height: 12px;
+  background: var(--color-white);
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+
+.im-msg--user .im-bubble {
+  background: var(--color-white);
+  color: var(--color-ink);
+  border: 3px solid var(--color-ink);
+  box-shadow: -6px 6px 0 var(--color-ink);
+  transform: rotate(0.9deg);
+  font-weight: 700;
+}
+
+.im-msg--user .im-bubble::before {
+  left: auto;
+  right: -13px;
+  background: var(--color-ink);
+  clip-path: polygon(100% 50%, 0 0, 0 100%);
+}
+
+.im-bubble code {
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.18rem 0.55rem;
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 700;
+  transform: skewX(-6deg);
+}
+
+.im-composer {
+  padding: 1.15rem 1.25rem;
+  background: var(--color-ink);
+  border-top: 5px solid var(--color-white);
+}
+
+.im-composer-hint {
+  display: inline-block;
+  margin-bottom: 0.85rem;
+  padding: 0.14rem 0.55rem;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transform: skewX(-12deg);
+}
+
+.im-quick-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.im-reply-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.58rem 1rem;
+  background: var(--color-white);
+  color: var(--color-ink);
+  border: 3px solid var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: 4px 4px 0 var(--color-accent);
+  transform: skewX(-10deg) rotate(-1deg);
+  transition: transform var(--dur-fast) var(--ease-snap), background var(--dur-fast), color var(--dur-fast);
+}
+
+.im-reply-btn--primary {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  border-color: var(--color-white);
+  box-shadow: 4px 4px 0 var(--color-white);
+}
+
+.im-reply-btn:hover {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border-color: var(--color-accent);
+  transform: skewX(-10deg) rotate(0deg) translate(-2px, -3px);
+}
+
+/* =================================================
+   06. CURSEUR CLAVIER & CONTRÔLES HUD
+   ================================================= */
+.hud-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.hud-toggle.is-on {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  border-color: var(--color-accent);
+}
+
+.project-card.is-kbd-focused {
+  border-color: var(--color-accent);
+  box-shadow: 10px 10px 0 var(--color-accent);
+  transform: translate(-3px, -4px);
+}
+
+.project-card.is-kbd-focused::after {
+  content: "▶ OUVRIR [↵]";
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.16rem 0.55rem;
+  background: var(--color-ink);
+  color: var(--color-white);
+  border: 2px solid var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transform: skewX(-10deg);
+  z-index: 4;
+}
+
+.project-card.is-kbd-focused .card-inspect-btn {
+  transform: translateX(6px);
+}
+
+/* Responsive écrans dédiés */
+@media (max-width: 960px) {
+  .status-layout,
+  .equip-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .confidant-entry {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .arcana-card {
+    min-height: auto;
+    flex-direction: row;
+    transform: none !important;
+    padding: 0.65rem 1rem;
+  }
+
+  .im-msg {
+    max-width: 100%;
+  }
+}

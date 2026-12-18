@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="p5">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sébastien Combe — Portfolio Dev Applications &amp; Jeux Vidéo</title>
+  <meta
+    name="description"
+    content="Portfolio de Sébastien Combe, développeur d'applications et de jeux vidéo (Unity, Unreal Engine, C++, C#, Rust, Python, Web Full-Stack)."
+  />
+  <meta name="theme-color" content="#0d0d10" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sébastien Combe — Dev Applications &amp; Jeux Vidéo" />
+  <meta
+    property="og:description"
+    content="Projets jeux vidéo, applications logicielles et outils R&amp;D : gameplay 3C, IA, Rust, C#, Unity et Web temps réel."
+  />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/screens.css" />
+  <link rel="stylesheet" href="css/title-screen.css" />
+</head>
+<body>
+  <!-- Écran d'introduction "PRESS START" -->
+  <section
+    class="title-screen"
+    id="title-screen"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Écran d'accueil du portfolio"
+  >
+    <div class="title-backdrop" aria-hidden="true">
+      <div class="title-panel title-panel--top"></div>
+      <div class="title-panel title-panel--bottom"></div>
+      <div class="title-slash-seam"></div>
+    </div>
+
+    <div class="title-decor" aria-hidden="true">
+      <svg class="title-star title-star--big" viewBox="0 0 200 200" fill="none">
+        <polygon
+          points="100,8 124,72 194,68 136,112 158,184 100,140 40,186 64,114 8,70 76,72"
+          fill="currentColor"
+        />
+      </svg>
+      <svg class="title-star title-star--small" viewBox="0 0 200 200" fill="none">
+        <polygon
+          points="100,12 122,74 190,72 136,112 156,180 100,138 44,182 66,112 12,72 78,74"
+          stroke="currentColor"
+          stroke-width="8"
+        />
+      </svg>
+    </div>
+
+    <div class="title-center">
+      <span class="title-edition">PORTFOLIO // 2026</span>
+
+      <div class="title-logo">
+        <span class="title-word title-word--first">SÉBASTIEN</span>
+        <span class="title-word title-word--last">COM<span>B</span>E</span>
+      </div>
+
+      <p class="title-tagline">DÉVELOPPEUR D'APPLICATIONS &amp; JEUX VIDÉO</p>
+
+      <button type="button" class="press-start-btn" id="press-start-btn">
+        <span class="press-start-diamond" aria-hidden="true">◆</span>
+        <span>PRESS START</span>
+        <span class="press-start-diamond" aria-hidden="true">◆</span>
+      </button>
+
+      <p class="title-prompt-hint">CLIQUEZ OU APPUYEZ SUR [ENTRÉE] / [ESPACE]</p>
+    </div>
+
+    <div class="title-footer">
+      <span class="title-version">M2 ILSEN · AVIGNON // INGÉNIERIE LOGICIELLE &amp; GAMEPLAY</span>
+      <div class="title-actions">
+        <button class="hud-toggle" id="title-sfx-toggle" type="button" aria-pressed="false">
+          SFX [M] : <strong id="title-sfx-state">OFF</strong>
+        </button>
+        <button class="hud-toggle" id="title-theme-toggle" type="button">
+          THÈME [T] : <strong id="title-theme-name">CRIMSON</strong>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transition écran cassé + silhouette -->
+  <div class="shatter-transition" id="shatter-transition" aria-hidden="true">
+    <div class="shatter-flash"></div>
+
+    <div class="shatter-shard shatter-shard--1"></div>
+    <div class="shatter-shard shatter-shard--2"></div>
+    <div class="shatter-shard shatter-shard--3"></div>
+    <div class="shatter-shard shatter-shard--4"></div>
+    <div class="shatter-shard shatter-shard--5"></div>
+    <div class="shatter-shard shatter-shard--6"></div>
+    <div class="shatter-shard shatter-shard--7"></div>
+    <div class="shatter-shard shatter-shard--8"></div>
+    <div class="shatter-shard shatter-shard--9"></div>
+
+    <svg class="shatter-cracks" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <g stroke="currentColor" stroke-width="0.65" fill="none">
+        <line x1="46" y1="48" x2="0" y2="0" />
+        <line x1="46" y1="48" x2="38" y2="0" />
+        <line x1="46" y1="48" x2="74" y2="0" />
+        <line x1="46" y1="48" x2="100" y2="42" />
+        <line x1="46" y1="48" x2="100" y2="78" />
+        <line x1="46" y1="48" x2="58" y2="100" />
+        <line x1="46" y1="48" x2="22" y2="100" />
+        <line x1="46" y1="48" x2="0" y2="62" />
+        <line x1="46" y1="48" x2="0" y2="26" />
+      </g>
+      <polygon
+        points="42,35 55,34 62,47 56,61 41,62 34,49"
+        stroke="currentColor"
+        stroke-width="0.55"
+        fill="none"
+      />
+      <polygon
+        points="33,21 63,20 76,46 66,75 34,76 20,51"
+        stroke="currentColor"
+        stroke-width="0.38"
+        fill="none"
+        opacity="0.7"
+      />
+    </svg>
+
+    <div class="shatter-runner">
+      <svg class="runner-svg" viewBox="0 0 320 230" fill="none">
+        <polygon points="0,84 150,70 132,88 18,98" fill="var(--color-accent)" opacity="0.92" />
+        <polygon points="10,126 170,108 152,120 26,136" fill="#ffffff" opacity="0.9" />
+        <polygon points="0,156 128,144 114,156 8,168" fill="var(--color-accent)" opacity="0.75" />
+
+        <g fill="#0d0d10" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="miter">
+          <path d="M188,78 L112,92 L58,128 L128,122 L84,158 L166,136 L142,172 L202,130 Z" />
+          <polygon points="172,126 130,174 96,192 114,202 152,184 188,140" />
+          <polygon points="196,122 246,160 278,198 258,206 226,170 182,138" />
+          <polygon points="184,68 232,74 214,132 172,126" />
+          <polygon points="222,82 284,74 288,88 228,100" />
+          <polygon points="186,80 144,104 152,116 196,94" />
+          <path d="M214,34 L228,22 L238,32 L254,28 L248,42 L262,48 L246,56 L244,72 L212,70 L206,52 L214,44 Z" />
+        </g>
+
+        <polygon points="228,45 252,44 248,54 226,53" fill="#ffffff" />
+        <polygon points="274,73 298,69 302,85 278,89" fill="var(--color-accent)" stroke="#ffffff" stroke-width="2" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Décor graphique (étoile + éclats diagonaux) -->
+  <div class="bg-decor" aria-hidden="true">
+    <svg class="decor-star decor-star--main" viewBox="0 0 200 200" fill="none">
+      <polygon
+        points="100,8 124,72 194,68 136,112 158,184 100,140 40,186 64,114 8,70 76,72"
+        fill="currentColor"
+      />
+    </svg>
+    <svg class="decor-star decor-star--outline" viewBox="0 0 200 200" fill="none">
+      <polygon
+        points="100,12 122,74 190,72 136,112 156,180 100,138 44,182 66,112 12,72 78,74"
+        stroke="currentColor"
+        stroke-width="6"
+      />
+    </svg>
+    <div class="decor-ribbons"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Colonne de navigation -->
+    <aside class="sidebar" aria-label="Navigation principale">
+      <header class="brand">
+        <span class="brand-badge">PORTFOLIO // DEV</span>
+        <h1 class="brand-name">SÉBASTIEN<br /><span>COMBE</span></h1>
+        <p class="brand-role">Dev Applications &amp; Jeux Vidéo</p>
+      </header>
+
+      <nav class="main-nav">
+        <ul class="nav-list" role="tablist" aria-orientation="vertical">
+          <li>
+            <button class="nav-btn is-active" data-target="start" role="tab" aria-selected="true">
+              <span class="nav-index">01</span>
+              <span class="nav-label"><span class="rn-cut">P</span>ROFIL</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-btn" data-target="projects" role="tab" aria-selected="false">
+              <span class="nav-index">02</span>
+              <span class="nav-label"><span class="rn-cut">P</span>ROJETS</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-btn" data-target="loadout" role="tab" aria-selected="false">
+              <span class="nav-index">03</span>
+              <span class="nav-label"><span class="rn-cut">C</span>OMPÉTENCES</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-btn" data-target="parcours" role="tab" aria-selected="false">
+              <span class="nav-index">04</span>
+              <span class="nav-label"><span class="rn-cut">P</span>ARCOURS</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-btn" data-target="contact" role="tab" aria-selected="false">
+              <span class="nav-index">05</span>
+              <span class="nav-label"><span class="rn-cut">C</span>ONTACT</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="assets/CV_Sebastien_Combe.pdf" class="cta-btn" download>TÉLÉCHARGER LE CV</a>
+      </div>
+    </aside>
+
+    <!-- Scène principale -->
+    <main class="stage" id="stage" tabindex="-1">
+      <aside class="persona-calendar" id="persona-calendar" aria-label="Date du jour"></aside>
+
+      <section class="view-panel is-active" id="view-start" role="tabpanel">
+        <div class="section-header">
+          <span class="section-kicker">01 // PROFIL</span>
+          <h2 class="section-title">CONCEVOIR DES SYSTÈMES FIABLES ET RÉACTIFS.</h2>
+        </div>
+
+        <div class="status-layout">
+          <div class="hero-card">
+            <span class="hero-nameplate">SÉBASTIEN COMBE · M2 ILSEN</span>
+            <p class="hero-lead">
+              Étudiant en <strong>Master 2 ILSEN</strong> issu d'un <strong>BUT Informatique Graphique</strong>,
+              je conçois aussi bien des <strong>systèmes de gameplay</strong> (3C, IA, moteurs orientés données)
+              que des <strong>applications logicielles et web complètes</strong>.
+            </p>
+            <div class="hero-actions">
+              <button class="action-btn action-btn--primary" data-jump="projects">
+                CONSULTER LES PROJETS
+              </button>
+              <button class="action-btn action-btn--ghost" data-jump="contact">
+                ME CONTACTER
+              </button>
+            </div>
+          </div>
+
+          <!-- Radar des axes techniques -->
+          <aside class="stats-radar-card" aria-label="Axes techniques">
+            <div class="radar-header">
+              <span class="radar-kicker">AXES TECHNIQUES</span>
+              <span class="radar-rank">PROFIL</span>
+            </div>
+            <svg class="radar-svg" viewBox="0 0 340 270" role="img" aria-label="Graphique radar des 5 axes techniques">
+              <polygon class="radar-grid radar-grid--outer" points="170,48 250,106 220,200 120,200 90,106" />
+              <polygon class="radar-grid radar-grid--inner" points="170,84 218,119 200,175 140,175 122,119" />
+              <line class="radar-axis" x1="170" y1="132" x2="170" y2="48" />
+              <line class="radar-axis" x1="170" y1="132" x2="250" y2="106" />
+              <line class="radar-axis" x1="170" y1="132" x2="220" y2="200" />
+              <line class="radar-axis" x1="170" y1="132" x2="120" y2="200" />
+              <line class="radar-axis" x1="170" y1="132" x2="90" y2="106" />
+              <polygon class="radar-shape" points="170,56 238,110 210,188 128,192 104,111" />
+              <circle class="radar-dot" cx="170" cy="56" r="4.5" />
+              <circle class="radar-dot" cx="238" cy="110" r="4.5" />
+              <circle class="radar-dot" cx="210" cy="188" r="4.5" />
+              <circle class="radar-dot" cx="128" cy="192" r="4.5" />
+              <circle class="radar-dot" cx="104" cy="111" r="4.5" />
+              <text class="radar-label" x="170" y="30" text-anchor="middle">GAMEPLAY</text>
+              <text class="radar-label" x="258" y="109" text-anchor="start">ARCHI</text>
+              <text class="radar-label" x="226" y="224" text-anchor="start">OUTILS</text>
+              <text class="radar-label" x="114" y="224" text-anchor="end">UI / UX</text>
+              <text class="radar-label" x="82" y="109" text-anchor="end">SYSTÈMES</text>
+            </svg>
+          </aside>
+        </div>
+
+        <div class="stat-strip">
+          <article class="stat-box">
+            <span class="stat-label">SPÉCIALITÉ</span>
+            <strong class="stat-value">Gameplay (3C / IA) &amp; Applicatif</strong>
+          </article>
+          <article class="stat-box">
+            <span class="stat-label">TECHNOLOGIES CLÉS</span>
+            <strong class="stat-value">C# · C++ · Rust · Python · JS</strong>
+          </article>
+          <article class="stat-box">
+            <span class="stat-label">DISPONIBILITÉ</span>
+            <strong class="stat-value">Stage fin d'études 6 mois (2027)</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="view-panel" id="view-projects" role="tabpanel" hidden>
+        <div class="section-header">
+          <span class="section-kicker">02 // RÉALISATIONS</span>
+          <h2 class="section-title">PROJETS</h2>
+        </div>
+        <div class="filter-bar" id="projects-filters" role="group" aria-label="Filtrer par catégorie"></div>
+        <div class="projects-grid" id="projects-grid"></div>
+      </section>
+
+      <section class="view-panel" id="view-loadout" role="tabpanel" hidden>
+        <div class="section-header">
+          <span class="section-kicker">03 // COMPÉTENCES</span>
+          <h2 class="section-title">STACK TECHNIQUE</h2>
+        </div>
+        <div class="loadout-grid" id="loadout-grid"></div>
+      </section>
+
+      <section class="view-panel" id="view-parcours" role="tabpanel" hidden>
+        <div class="section-header">
+          <span class="section-kicker">04 // PARCOURS</span>
+          <h2 class="section-title">FORMATION &amp; EXPÉRIENCES</h2>
+        </div>
+        <ol class="timeline-list" id="timeline-list"></ol>
+      </section>
+
+      <section class="view-panel" id="view-contact" role="tabpanel" hidden>
+        <div class="section-header">
+          <span class="section-kicker">05 // CONTACT</span>
+          <h2 class="section-title">PRENDRE CONTACT</h2>
+        </div>
+        <div class="contact-board" id="contact-board"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Fiche détaillée d'un projet -->
+  <dialog class="project-modal" id="project-modal" aria-labelledby="modal-title">
+    <div class="modal-surface" id="modal-content"></div>
+  </dialog>
+
+  <!-- Barre HUD clavier + switch SFX, thème & retour titre -->
+  <footer class="hud-bar" aria-label="Raccourcis clavier">
+    <div class="hud-hints" id="hud-hints"></div>
+    <div class="hud-controls">
+      <button class="hud-toggle" id="replay-title-btn" type="button">
+        ACCUEIL
+      </button>
+      <button class="hud-toggle" id="sfx-toggle" type="button" aria-pressed="false">
+        SFX : <strong id="sfx-state">OFF</strong>
+      </button>
+      <button class="hud-toggle" id="theme-toggle" type="button">
+        THÈME : <strong id="theme-name">CRIMSON</strong>
+      </button>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
